@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const a = parseInt("1");                            //konversi string dan number
+        const b= 1;
+        const jml = a + b;
+
+        document.writeln(`<p> ${jml}</p>`);
+        document.writeln(`<p> ${parseInt("1.9")}</p>`);
+        document.writeln(`<p> ${parseFloat("1.9")}</p>`);
+        document.writeln(`<p> ${Number("1.9")}</p>`);
+
+        const total = a.toString()  + b.toString();
+        document.writeln(`<p> ${total}</p>`);
+        //-------------------------------------------------------
+        document.writeln(`<p> ${parseInt("text")}</p>`); //NaN
+        document.writeln(`<p> ${parseFloat("1.9text")}</p>`); //1.9
+        document.writeln(`<p> ${Number("1x")}</p>`); //NaN
+        document.writeln(`<p> ${Number("10hehe")}</p>`); //NaN
+        document.writeln(`<p> ${Number("text")}</p>`); //NaN
+        //-------------------------------------------------------//interaksi=alert,promt,confirm
+           // const nama = prompt("Masukkan nama anda: ");   
+           // alert(`halo, ${nama}!`);
+        //-------------------------------------------------------//if
+            // let tahun = prompt('Masukkan tahun berapa ya?','' );
+            //if (tahun == 2026) alert ('kamu benar!');
+            //else alert ('kamu salah!');  //tambahan aja
+        //-------------------------------------------------------
+        let tahun = prompt("sekarang tahun berapa ya?","" );
+        if (tahun <2026) {
+            alert('kamu terlalu muda!');
+        }else if (tahun >2026) {
+            alert('kamu terlalu tua!');
+        } else {
+            alert('kamu tepat!');
+        }
+        //-------------------------------------------------------
+            let age = prompt('age?',18);
+            let message = (age < 3) ? 'hi, baby!' :
+                (age < 18) ? 'hi!' :
+                    (age < 100) ? 'greetings!' :
+                        'what an unusual age!';
+            alert(message);
+
+
+            if (age < 3) {
+                message = 'hi, baby!';
+            } else if (age < 18) {
+                message = 'hi!';
+            } else if (age < 100) {
+                message = 'greetings!';
+            } else {
+                message = 'what an unusual age!';
+            }
+            //-------------------------------------------------------
+            if ("0") {
+                alert( 'Hello' );
+            }
+
+            let issbos = confirm("apakah kamu bos?");
+            alert(issbos);
+            //-------------------------------------------------------
+            let namee = prompt("Siapa nama anda?","" );
+            alert (`halo, ${namee}!`);
+            //-------------------------------------------------------
+            let i = 0;
+            while (i < 3) {
+                alert(i);
+                i++;
+            }
+            //-------------------------------------------------------
+            for (let i=5; i<8; i++) {
+                alert(i);
+            }
+            //-------------------------------------------------------
+            let angka1 = parseInt(prompt("Masukkan angka pertama:"));
+            let angka2 = parseInt(prompt("Masukkan angka kedua:"));
+           function cariNilaiTerkecil (angka1, angka2) {
+                if (angka1 < angka2) {
+                    return angka1;
+                } else {
+                    return angka2;
+                }
+            }
+            let nilaiTerkecil = cariNilaiTerkecil(angka1, angka2);
+            alert(`Nilai terkecil adalah: ${nilaiTerkecil}`);
+           
+    </script>
+</body>
+</html>

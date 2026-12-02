@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Game CTR V2 (Console)</title>
+</head>
+<body>
+  <p>Buka Console (F12 / Ctrl+Shift+J) untuk bermain Game CTR V2.</p>
+
+  <script>
+    // ============================================================
+    //  GAME CTR V2  -  Tugas Kelompok OOP (JavaScript, console browser)
+    //  Main lewat console: pilih(1-5), gerak(), serang(), ulang()
+    // ============================================================
+    const PANJANG_ARENA = 100; // meter
+    const PENGURANG_SAAT_MENYERANG = 0.5; // kecepatan jadi 50% saat menyerang
+
+    // ---------------- SENJATA (induk + 5 turunan) ----------------
+    class Senjata {
+      constructor(nama, deskripsi) {
+        this.nama = nama;
+        this.deskripsi = deskripsi;
+      }
+      dampak(target) {
+        throw new Error("Method dampak() harus di-override");
+      }
+    }
+
+    class RudalEMP extends Senjata {
+      constructor() {
+        super("Rudal EMP", "Mobil lawan berhenti 2 giliran");
+      }
+      dampak(target) {
+        target.berhentiSisa = 2;
+        return `${target.nama} terkena EMP dan berhenti 2 giliran!`;
+      }
+    }
+
+    class OilSlick extends Senjata {
+      constructor() {
+        super("Oil Slick", "Kecepatan lawan turun 60% selama 3 giliran");
+      }
+      dampak(target) {
+        target.perlambatSisa = 3;
+        target.faktorPerlambat = 0.4;
+        return `${target.nama} terpeleset oli! Kecepatan turun 60% selama 3 giliran.`;
+      }
+    }
+
+    class PakuRanjau extends Senjata {
+      constructor() {
+        super("Paku Ranjau", "Kecepatan lawan turun 40% selama 4 giliran");
+      }
+      dampak(target) {
+        target.perlambatSisa = 4;
+        target.faktorPerlambat = 0.6;
+        return `Ban ${target.nama} bocor! Kecepatan turun 40% selama 4 giliran.`;
+      }
+    }
+
+    class BomNitro extends Senjata {
+      constructor() {
+        super("Bom Nitro", "Lawan terlempar mundur 10 meter");
+      }
+      dampak(target) {
+        target.posisi = Math.max(0, target.posisi - 10);
+        return `${target.nama} terlempar ledakan dan mundur 10 meter!`;
+      }
+    }
+
+    class JaringLaba extends Senjata {
+      constructor() {
+        super("Jaring Laba-laba", "Lawan berhenti 1 giliran, lalu melambat 50% selama 2 giliran");
+      }
+      dampak(target) {
+        target.berhentiSisa = 1;
+        target.perlambatSisa = 3;
+        target.faktorPerlambat = 0.5;
+        return `${target.nama} terjebak jaring! Berhenti 1 giliran lalu melambat.`;
+      }
+    }
+
+    // ---------------- MOBIL ----------------
+    class Mobil {
+      constructor(nama, kecepatan, senjata) {
+        this.nama = nama;
+        this.kecepatan = kecepatan; // meter per giliran
+        this.senjata = senjata;
+        this.posisi = 0;
+        this.mode = "bergerak"; // "bergerak" | "menyerang"
+        this.berhentiSisa = 0;
+        this.perlambatSisa = 0;
+        this.faktorPerlambat = 1;
+      }
+
+      ubahMode(mode) {
+        this.mode = mode;
+      }
+
+      get kecepatanEfektif() {
+        let v = this.kecepatan;
+        if (this.mode === "menyerang") v *= PENGURANG_SAAT_MENYERANG;
+        if (this.perlambatSisa > 0) v *= this.faktorPerlambat;
+        return v;
+      }
+
+      bergerak() {
+        if (this.berhentiSisa > 0) {
+          this.berhentiSisa--;
+          if (this.perlambatSisa > 0) this.perlambatSisa--;
+          return 0;
+        }
+        const jarak = this.kecepatanEfektif;
+        this.posisi = Math.min(PANJANG_ARENA, this.posisi + jarak);
+        if (this.perlambatSisa > 0) {
+          this.perlambatSisa--;
+          if (this.perlambatSisa === 0) this.faktorPerlambat = 1;
+        }
+        return jarak;
+      }
+
+      // kena hanya jika di titik (meter) yang sama
+      serang(lawan) {
+        this.ubahMode("menyerang");
+        const titikSaya = Math.floor(this.posisi);
+        const titikLawan = Math.floor(lawan.posisi);
+        if (titikSaya === titikLawan) {
+          return this.senjata.dampak(lawan);
+        }
+        return `${this.senjata.nama} meleset! (kamu di ${titikSaya} m, ${lawan.nama} di ${titikLawan} m)`;
+      }
+
+      get finish() {
+        return this.posisi >= PANJANG_ARENA;
+      }
+
+      get status() {
+        const s = [];
+        if (this.berhentiSisa > 0) s.push(`berhenti ${this.berhentiSisa}x`);
+        if (this.perlambatSisa > 0) s.push(`lambat ${this.perlambatSisa}x`);
+        return s.length ? ` [${s.join(", ")}]` : "";
+      }
+    }
+
+    function buatDaftarMobil() {
+      return [
+        new Mobil("Turbo Falcon", 9, new OilSlick()),
+        new Mobil("Iron Rhino", 6, new RudalEMP()),
+        new Mobil("Shadow Viper", 8, new PakuRanjau()),
+        new Mobil("Blaze Comet", 7, new BomNitro()),
+        new Mobil("Ghost Spider", 7.5, new JaringLaba()),
+      ];
+    }
+
+    // ---------------- GAME ----------------
+    class Game {
+      constructor() {
+        this.reset();
+      }
+
+      reset() {
+        this.giliran = 0;
+        this.player = null;
+        this.komputer = null;
+        this.selesai = false;
+      }
+
+      mulai() {
+        this.reset();
+        const daftar = buatDaftarMobil();
+        console.log("=================================");
+        console.log("      GAME CTR V2  (Arena " + PANJANG_ARENA + " m)");
+        console.log("=================================");
+        console.log("=== PILIH MOBIL ===");
+        daftar.forEach((m, i) => {
+          console.log(
+            `${i + 1}. ${m.nama.padEnd(13)} | Kecepatan: ${String(m.kecepatan).padEnd(4)} m/giliran | Senjata: ${m.senjata.nama} (${m.senjata.deskripsi})`
+          );
+        });
+        console.log("\nKetik: pilih(1) sampai pilih(5) untuk memilih mobil.");
+      }
+
+      pilih(nomor) {
+        if (this.player && !this.selesai) {
+          console.log("Mobil sudah dipilih. Lanjutkan dengan gerak() atau serang(), atau ulang() untuk mulai lagi.");
+          return;
+        }
+        if (this.selesai) this.reset();
+        const idx = Number(nomor) - 1;
+        if (!Number.isInteger(idx) || idx < 0 || idx > 4) {
+          console.log("Nomor tidak valid. Pilih 1 sampai 5, contoh: pilih(1)");
+          return;
+        }
+        this.player = buatDaftarMobil()[idx];
+        const lawan = buatDaftarMobil();
+        this.komputer = lawan[Math.floor(Math.random() * lawan.length)];
+
+        console.log(`Kamu memakai    : ${this.player.nama}`);
+        console.log(`Komputer memakai: ${this.komputer.nama}`);
+        console.log("\nKetik gerak() untuk bergerak biasa, serang() untuk menyerang.");
+        console.log("Serangan hanya kena jika kamu dan lawan ada di titik meter yang sama!");
+        this.tampilkanPosisi();
+      }
+
+      bar(mobil) {
+        const lebar = 40;
+        const isi = Math.min(lebar, Math.floor((mobil.posisi / PANJANG_ARENA) * lebar));
+        return "|" + "-".repeat(isi) + ">" + " ".repeat(lebar - isi) + "|";
+      }
+
+      tampilkanPosisi() {
+        console.log(`\n--- Giliran ${this.giliran} ---`);
+        console.log(`${this.player.nama.padEnd(13)} ${this.bar(this.player)} ${this.player.posisi.toFixed(1)} m${this.player.status}`);
+        console.log(`${this.komputer.nama.padEnd(13)} ${this.bar(this.komputer)} ${this.komputer.posisi.toFixed(1)} m${this.komputer.status}`);
+      }
+
+      // aksi: "gerak" atau "serang"
+      main(aksi) {
+        if (!this.player) {
+          console.log("Pilih mobil dulu: pilih(1) sampai pilih(5)");
+          return;
+        }
+        if (this.selesai) {
+          console.log("Game sudah selesai. Ketik ulang() untuk main lagi.");
+          return;
+        }
+
+        this.giliran++;
+        let pesan = "";
+        if (aksi === "serang") {
+          pesan = this.player.serang(this.komputer);
+        } else {
+          this.player.ubahMode("bergerak");
+        }
+
+        const jarakP = this.player.bergerak();
+        const jarakK = this.komputer.bergerak();
+
+        if (pesan) console.log(">> " + pesan);
+        console.log(`>> ${this.player.nama} maju ${jarakP.toFixed(1)} m | ${this.komputer.nama} maju ${jarakK.toFixed(1)} m`);
+        this.tampilkanPosisi();
+
+        if (this.player.finish || this.komputer.finish) {
+          this.selesai = true;
+          this.tentukanPemenang();
+        }
+      }
+
+      tentukanPemenang() {
+        console.log("\n=================================");
+        if (this.player.finish && this.komputer.finish) {
+          console.log("SERI! Kedua mobil finish bersamaan.");
+        } else if (this.player.finish) {
+          console.log(`SELAMAT! ${this.player.nama} (kamu) MENANG!`);
+        } else {
+          console.log(`${this.komputer.nama} (komputer) menang. Coba lagi!`);
+        }
+        console.log("Ketik ulang() untuk main lagi.");
+        console.log("=================================");
+      }
+    }
+
+    // ---------------- PERINTAH DI CONSOLE ----------------
+    const game = new Game();
+    function pilih(n) { game.pilih(n); }
+    function gerak() { game.main("gerak"); }
+    function serang() { game.main("serang"); }
+    function ulang() { game.mulai(); }
+
+    game.mulai();
+  </script>
+</body>
+</html>

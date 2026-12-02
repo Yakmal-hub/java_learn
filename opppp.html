@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Game CTR V2</title></head>
+<body>
+<p>Buka Console (F12) untuk melihat hasil balapan. Jawab pertanyaan yang muncul di kotak.</p>
+<script>
+const PANJANG = 100;
+
+class Mobil {
+  constructor(nama, kecepatan, senjata, efek) {
+    this.nama = nama;
+    this.kecepatan = kecepatan;
+    this.senjata = senjata;
+    this.efek = efek;       // fungsi: dampak senjata ke lawan
+    this.posisi = 0;
+    this.mode = "bergerak"; // "bergerak" atau "menyerang"
+    this.stop = 0;          // sisa giliran berhenti
+    this.lambat = 0;        // sisa giliran melambat
+  }
+
+  jalan() {
+    if (this.stop > 0) { this.stop--; return; }
+    let v = this.kecepatan;
+    if (this.mode == "menyerang") v = v / 2;   // menyerang = lebih lambat
+    if (this.lambat > 0) { v = v / 2; this.lambat--; }
+    this.posisi = Math.min(PANJANG, this.posisi + v);
+  }
+
+  serang(lawan) {
+    this.mode = "menyerang";
+    if (Math.floor(this.posisi) == Math.floor(lawan.posisi)) {
+      this.efek(lawan);
+      console.log(">> KENA! " + this.senjata + " menghantam " + lawan.nama);
+    } else {
+      console.log(">> " + this.senjata + " meleset (beda titik)");
+    }
+  }
+}
+
+function buatMobil() {
+  return [
+    new Mobil("Turbo Falcon", 9,   "Oil Slick",   l => l.lambat = 3),
+    new Mobil("Iron Rhino",   6,   "Rudal EMP",   l => l.stop = 2),
+    new Mobil("Shadow Viper", 8,   "Paku Ranjau", l => l.lambat = 4),
+    new Mobil("Blaze Comet",  7,   "Bom Nitro",   l => l.posisi = Math.max(0, l.posisi - 10)),
+    new Mobil("Ghost Spider", 7.5, "Jaring",      l => { l.stop = 1; l.lambat = 2; })
+  ];
+}
+
+function main() {
+  const daftar = buatMobil();
+  let menu = "PILIH MOBIL:\n";
+  daftar.forEach((m, i) => menu += (i + 1) + ". " + m.nama + " (kecepatan " + m.kecepatan + ", senjata " + m.senjata + ")\n");
+
+  const pilihan = parseInt(prompt(menu + "\nKetik angka 1-5:")) - 1;
+  const player = daftar[pilihan] || daftar[0];
+  const komputer = buatMobil()[Math.floor(Math.random() * 5)];
+  console.log("Kamu: " + player.nama + " | Komputer: " + komputer.nama);
+
+  let giliran = 0;
+  while (player.posisi < PANJANG && komputer.posisi < PANJANG) {
+    giliran++;
+    const aksi = prompt("Giliran " + giliran +
+      "\nKamu: " + player.posisi.toFixed(1) + " m | Komputer: " + komputer.posisi.toFixed(1) + " m" +
+      "\n\n1 = bergerak\n2 = menyerang");
+
+    if (aksi === null) { console.log("Game dihentikan."); return; }
+    player.mode = "bergerak";
+    if (aksi == "2") player.serang(komputer);
+
+    player.jalan();
+    komputer.jalan();
+    console.log("Giliran " + giliran + " -> Kamu: " + player.posisi.toFixed(1) +
+                " m | Komputer: " + komputer.posisi.toFixed(1) + " m");
+  }
+
+  if (player.posisi >= PANJANG && komputer.posisi >= PANJANG) console.log("SERI!");
+  else if (player.posisi >= PANJANG) console.log("KAMU MENANG!");
+  else console.log("KOMPUTER MENANG!");
+}
+
+main();
+</script>
+</body>
+</html>5

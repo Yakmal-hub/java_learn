@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan</title>
+</head>
+<body>
+<script>
+    // class Person {
+    //     constructor (firstname, lastname, age) {
+    //         this.firstname = firstname;
+    //         this.lastname = lastname;
+    //         this.age = age;
+    //     }
+    //     showDetails() {
+    //         console.log(`Nama saya ${this.firstname} ${this.lastname}, dan Umur saya adalah ${this.age}`);
+    //     }
+    // }
+    // const person1 = new Person("akmal", "ganteng", 16);
+    // const person2 = new Person("ario", "cantik", 17);
+    // person1.showDetails();
+    // person2.showDetails();
+
+
+    //     class persegiPanjang {
+    //         constructor(panjang, lebar) {
+    //             this.panjang = panjang;
+    //             this.lebar = lebar;
+    //         }
+    //         luas() {
+    //             return this.panjang * this.lebar;
+    //         }
+    //         keliling() {
+    //             return 2 * (this.panjang + this.lebar);
+    //         }
+    //     }
+    //    const bentuk = new persegiPanjang(7, 4);
+    //    console.log(`Luas persegi panjang adalah = ${bentuk.luas()}`);
+    //    console.log(`Keliling persegi panjang adalah = ${bentuk.keliling()}`);
+
+    // class employee {
+    //     sayHello(name) {
+    //         console.log(`Hello ${name}, my name is ${this.firstname}`);
+    //     }
+    // }
+    // class manager extends employee { }
+
+    // const lamira = new manager();
+    // lamira.firstname = "lamira";
+    // lamira.sayHello("hanyut");
+
+
+    // class employee {
+    //     constructor(firstname) {
+    //         this.firstname = firstname;
+    //     }
+    //     sayHello(name) {
+    //         console.log(`Hello ${name}, my name is ${this.firstname}`);
+    //     }}
+    //     class manager extends employee {
+    //         constructor(firstname, lastname) {
+    //             super(firstname);
+    //             this.lastname = lastname;
+    //         }
+    //         sayBye(name) {
+    //             super.sayHello(name);
+    //             console.log(`nice to meet you, Goodbye ${name}`);
+    //         }
+    //     }
+    //     const lamira = new manager("lamira", "uhuy");
+    //     lamira.sayBye("hanyut"); 
+
+
+    // class animal {
+    //     constructor(name, sound) {
+    //         this.name = name;
+    //         this.sound = sound;
+    //     }
+    //     makeSound() {
+    //         console.log("suara hewan");
+    //     }}
+    //     class dog extends animal {
+    //         constructor(name, sound, breed) {
+    //             super(name, sound);
+    //             this.breed = breed;
+    //         }
+    //         makeSound() {
+    //             console.log(`${this.breed} bersuara ${this.sound}`);
+    //         }
+    //     }
+    
+    // const bullDog = new dog("bullDog", "pitbull", "cihuaua");
+    // bullDog.makeSound();
+
+
+    // class book {
+    //     constructor(title, author, year) {
+    //         this.title = title;
+    //         this.author = author;
+    //         this.year = year;
+    //     }
+
+    //     bookDetails() {
+    //         console.log(`Judul buku adalah ${this.title}, penulisnya adalah ${this.author}, dan diterbitkan pada tahun ${this.year}`);
+    //     }
+    // }
+
+    // class Ebook extends book {
+    //     constructor(title, author, year, price) {
+    //         super(title, author, year);
+    //         this.price = price;
+    //     }
+
+    //     bookDetails() {
+    //         super.bookDetails();
+    //         console.log(`Harga E-book adalah ${this.price}`);
+    //     }
+    // }
+
+    // const book1 = new Ebook("Laskar Pelangi", "Andrea Hirata", 2005, 100000);
+    // book1.bookDetails();
+
+
+    // class employee {
+    //     constructor(nama, gaji) {
+    //         this.nama = nama;
+    //         this.gaji = gaji;
+    //     }
+    //     hitunggajitahun() {
+    //         return this.gaji * 12;
+    //     }
+    // }
+    // class manager extends employee {
+    //     constructor(nama, gaji, departemen) {
+    //         super(nama, gaji);
+    //         this.departemen = departemen;
+    //     }
+    //     hitunggajitahun() {
+    //         const hitunggaji = super.hitunggajitahun();
+    //         const bonus = 0.1 * hitunggaji;
+    //         return hitunggaji + bonus;
+    //     }
+    // }
+    // const lamira = new manager("lamira", 1000000, "IT");
+    // console.log(`nama pegawai: ${lamira.nama}`);
+    // console.log(`departemen: ${lamira.departemen}`);
+    // console.log(`gaji pokok: ${lamira.gaji}`);
+    // console.log(`gaji pertahun: ${lamira.hitunggajitahun()}`);
+
+
+
+    // Parent Class: Product
+// class Product {
+//   constructor(idProduk, name, price) {
+//     this.idProduk = idProduk;
+//     this.name = name;
+//     this.price = price;
+//   }
+
+//   hitungTotalHarga(kuantitas) {
+//     return this.price * kuantitas;
+//   }
+// }
+
+// // Subclass: ElectronicProduct
+// class ElectronicProduct extends Product {
+//   constructor(idProduk, name, price, masaGaransi) {
+//     super(idProduk, name, price); // Memanggil constructor parent class
+//     this.masaGaransi = masaGaransi; // dalam tahun
+//   }
+
+//   // Override metode hitungTotalHarga untuk memasukkan biaya masaGaransi
+//   hitungTotalHarga(kuantitas) {
+//     const hargaDasar = super.hitungTotalHarga(kuantitas);
+//     const biayaGaransiPerTahun = 150000;
+//     const totalBiayaGaransi = this.masaGaransi * biayaGaransiPerTahun * kuantitas;
+    
+//     return hargaDasar + totalBiayaGaransi;
+//   }
+// }
+
+// // Membuat instance dari ElectronicProduct
+// const laptop = new ElectronicProduct("EL-001", "Laptop Asus ROG", 15000000, 2);
+
+// const jumlahBeli = 2;
+// const totalHarga = laptop.hitungTotalHarga(jumlahBeli);
+
+// // Menampilkan nama barang dan total harga
+// console.log(`Nama Barang  : ${laptop.name}`);
+// console.log(`Masa Garansi : ${laptop.masaGaransi} Tahun`);
+// console.log(`Jumlah Beli  : ${jumlahBeli} unit`);
+// console.log(`Total Harga  : Rp ${totalHarga.toLocaleString("id-ID")}`);
+
+
+
+// class cetaknama {
+//   _nama;
+//   constructor(nama) {
+//     this._nama = nama;
+//   }
+//   get nama() {
+//     return this._nama;
+//   }
+// }
+// let nama = new cetaknama("jamal");
+// console.log(`${nama.nama}`);
+// nama1.name = "kamal";
+// console.log(`${nama1.getnama}`);
+
+
+
+// class Animal {
+//   _name;
+//   constructor(name) {
+//     this._name = name;
+//   }  
+//   get name() {
+//     return this._name;
+//   }
+//   set name(value) {
+//     this._name = value;
+//   }
+// }
+// let animal = new Animal("BullDog");
+// console.log(`${animal.name}`);
+// animal.name = "Kucing";
+// console.log(`${animal.name}`);
+
+
+
+
+
+        </script>
+</body>
+</html>

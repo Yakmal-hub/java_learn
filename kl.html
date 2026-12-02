@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        class GameCharacter {
+    #health;
+    #power;
+    #level;
+
+    constructor(name, health, power) {
+        this.name = name;
+        this.#health = health;
+        this.#power = power;
+        this.#level = 1;
+    }
+
+    attack(enemy) {
+        enemy.takeDamage(this.#power);
+        console.log(`${this.name} (Lv.${this.#level}) menyerang ${enemy.name}`);
+    }
+
+    takeDamage(damage) {
+        this.#health -= damage;
+        console.log(`Sisa HP ${this.name}: ${this.#health}`);
+    }
+
+    heal(amount) {
+        this.#health += amount;
+        console.log(`HP ${this.name} bertambah menjadi ${this.#health}`);
+    }
+
+    levelUp() {
+        this.#level += 1;
+        this.#health += 20;
+        this.#power += 5;
+        console.log(`${this.name} naik ke Lv.${this.#level}`);
+    }
+}
+
+// --- CARA MENJALANKAN DI DEBUG CONSOLE ---
+const hero = new GameCharacter("Kesatria", 100, 20);
+const monster = new GameCharacter("Goblin", 60, 10);
+
+hero.attack(monster); // Sisa HP Goblin: 40
+hero.levelUp();       // Kesatria naik ke Lv.2 (HP jadi 120, Power jadi 25)
+hero.attack(monster); // Sisa HP Goblin: 15
+hero.heal(10);        // HP Kesatria bertambah menjadi 130
+    </script>
+</body>
+</html>
